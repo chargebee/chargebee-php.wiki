@@ -1,1 +1,1 @@
-Welcome to the chargebee-php wiki! By: MOHAMMED ISRAIL
+Welcome to the chargebee-php wiki!
