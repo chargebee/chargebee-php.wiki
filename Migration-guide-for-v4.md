@@ -99,17 +99,18 @@ $result = Subscription::createWithItems("{customer-id}", array(
 
 **Now:**
 ```php
-$result = $chargebee->subscription->createWithItems("{customer-id}", array(
-    "subscription_items" => array(
-        array(
+$result = $chargebee->subscription()->createWithItems("{customer-id}", [
+    "subscription_items" => [
+        [
             "item_price_id" => "day-pass-USD",
             "unit_price" => 100
-        ),
-        array(
+        ],
+        [
             "item_price_id" => "basic-USD",
             "billing_cycles" => 2,
             "quantity" => 1
-        )
-    )
-));
+        ]
+    ]
+]);
+
 ```
