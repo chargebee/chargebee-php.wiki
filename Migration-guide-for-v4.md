@@ -112,5 +112,20 @@ $result = $chargebee->subscription()->createWithItems("{customer-id}", [
         ]
     ]
 ]);
+```
+#### Model class properties changes:
+Properties of the model class have been changed from camelCase to snake_case.
 
+**Before:**
+```php
+$result = Customer::retrieve("{customer-id}");
+$customer = $result->customer();
+$firstName = $customer->firstName();
+```
+
+**Now:**
+```php
+$result = $chargebee->customer()->retrieve("{customer-id}");
+$customer = $result->customer;
+$firstName = $customer->first_name;
 ```
