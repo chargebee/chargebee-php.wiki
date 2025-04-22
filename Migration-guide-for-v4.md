@@ -129,3 +129,36 @@ $result = $chargebee->customer()->retrieve("{customer-id}");
 $customer = $result->customer;
 $firstName = $customer->first_name;
 ```
+
+#### List API Filters Changes:
+The way to pass filters in list APIs has been updated.
+
+**Before:**
+```php
+$result = Subscription::all([
+    "status[in]" => ["cancelled"],
+    "limit" => 2,
+]);
+```
+
+**Now:**
+```php
+$result = $chargebeeClient->subscription()->all([
+    "status" => ["in" => ["cancelled"]],
+    "limit" => 2,
+]);
+```
+
+**Before:**
+```php
+$result = Subscription::all([
+    "id[is]" => "{subscription-id}"
+]);
+```
+
+**Now:**
+```php
+$result = $chargebee->subscription()->all([
+    "id" => ["is" => "{subscription-id}"]
+]);
+```
